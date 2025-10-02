@@ -1,0 +1,157 @@
+﻿@model contadorDeCliques.Models.ContadorModel
+
+@{
+    ViewData["Title"] = "Contador de Cliques";
+}
+
+<style>
+    .contador-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -20px;
+        padding: 20px;
+    }
+
+    .contador-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        padding: 60px 80px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    .contador-card h1 {
+        color: #2d3748;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .contador-display {
+        background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contador-display::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: pulseEffect 3s ease-in-out infinite;
+    }
+
+    .contador-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .contador-valor {
+        color: white;
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 1;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-contar {
+        background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+        color: white;
+        border: none;
+        padding: 18px 60px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-contar::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-contar:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .btn-contar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-contar:active {
+        transform: translateY(0);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-contar span {
+        position: relative;
+        z-index: 1;
+    }
+
+        .contador-card h1 {
+            font-size: 2rem;
+        }
+
+        .contador-valor {
+            font-size: 3.5rem;
+        }
+
+        .btn-contar {
+            padding: 16px 50px;
+            font-size: 1.1rem;
+        }
+    
+</style>
+
+<div class="contador-container">
+    <div class="contador-card">
+        <h1>🖲️</h1>
+        <h1>Contador de Cliques</h1>
+        
+        <div class="contador-display">
+            <div class="contador-label">Total de Cliques</div>
+            <div class="contador-valor">@Model.Cliques</div>
+        </div>
+
+        <form asp-action="Contar" method="post">
+            <button type="submit" class="btn-contar">
+                <span>👆 Clique Aqui</span>
+            </button>
+        </form>
+    </div>
+</div>
